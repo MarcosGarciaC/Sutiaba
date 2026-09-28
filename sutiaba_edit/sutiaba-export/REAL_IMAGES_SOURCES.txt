@@ -1,0 +1,14 @@
+IMÁGENES REALES INCORPORADAS
+
+Estas imágenes fueron proporcionadas directamente por la usuaria para integrarlas en el proyecto Sutiaba Viva. Se utilizan como fotografías locales dentro de public/images/real para que las fichas y las escenas del mundo muestren la imagen correspondiente a cada lugar.
+
+Asignación:
+- Gigantona y Enano Cabezón: gigantona-enano.jpg
+- Catedral de León: catedral.jpg
+- Rubén Darío / sitio histórico: ruben-dario.jpg
+- Iglesia San Juan Bautista: san-juan.jpg
+- Semana Santa / alfombra de aserrín: semana-santa.jpg
+- Sutiaba: sutiaba.jpg
+- Mercado San Juan: mercado.jpg
+
+Las fotografías se mantienen como archivos locales y no requieren conexión externa para mostrarse.

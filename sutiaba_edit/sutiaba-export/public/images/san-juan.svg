@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#36a9e1"/><stop offset="1" stop-color="#dff5ff"/></linearGradient></defs>
+<rect width="900" height="600" fill="url(#sky)"/><rect y="390" width="900" height="210" fill="#d9c7a9"/>
+<g fill="#f5efe5" stroke="#b99f7a" stroke-width="7"><rect x="230" y="205" width="440" height="245" rx="12"/><rect x="125" y="260" width="115" height="190"/><rect x="660" y="260" width="115" height="190"/></g>
+<g fill="#e4e0d7" stroke="#b99f7a" stroke-width="7"><path d="M210 205 L340 100 L450 205 Z"/><path d="M450 205 L560 100 L690 205 Z"/></g>
+<g fill="#d8a342"><rect x="175" y="185" width="15" height="95"/><rect x="710" y="185" width="15" height="95"/></g>
+<g fill="#b94b39"><path d="M150 260 L182 190 L214 260 Z"/><path d="M685 260 L717 190 L749 260 Z"/></g>
+<g fill="#6daed0"><circle cx="320" cy="280" r="25"/><circle cx="390" cy="280" r="25"/><circle cx="510" cy="280" r="25"/><circle cx="580" cy="280" r="25"/></g>
+<path d="M405 450 V345 Q450 295 495 345 V450 Z" fill="#5b402b" stroke="#3f2d20" stroke-width="8"/>
+<g stroke="#d4a017" stroke-width="9"><path d="M450 65 V125"/><path d="M425 95 H475"/><path d="M450 35 V65"/></g>
+<text x="450" y="535" text-anchor="middle" font-family="Arial,sans-serif" font-size="44" font-weight="700" fill="#304b45">Iglesia San Juan Bautista</text>
+</svg>
