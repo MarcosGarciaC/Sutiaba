@@ -58,7 +58,7 @@ function Shoe({ position, rotation = [0, 0, 0] }) {
   )
 }
 
-export default function Character({ stateRef, paused }) {
+export default function Character({ stateRef, mobileControlsRef, paused }) {
   const group = useRef()
   const body = useRef()
   const leftArm = useRef()
@@ -78,10 +78,11 @@ export default function Character({ stateRef, paused }) {
   useFrame((state, delta) => {
     if (!group.current) return
     const keys = getKeys()
-    const forward = !paused && keys.forward
-    const backward = !paused && keys.backward
-    const left = !paused && keys.left
-    const right = !paused && keys.right
+    const touch = mobileControlsRef?.current || {}
+    const forward = !paused && (keys.forward || touch.forward)
+    const backward = !paused && (keys.backward || touch.backward)
+    const left = !paused && (keys.left || touch.left)
+    const right = !paused && (keys.right || touch.right)
 
     camera.getWorldDirection(camForward.current)
     camForward.current.y = 0

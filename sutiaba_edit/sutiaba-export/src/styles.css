@@ -174,6 +174,8 @@
   flex-wrap: wrap;
 }
 
+.mobile-controls { display: none; }
+
 .controls {
   display: flex;
   gap: 8px;
@@ -661,12 +663,51 @@
 
 @media (max-width: 700px) {
   .compass { display: none; }
-  .ctrl-key span { display: none; }
+  .controls { display: none; }
   .side-menu { left: 10px; }
   .menu-btn { width: 46px; height: 46px; font-size: 18px; }
   .logo-text p { display: none; }
   .planet-minimap { width: 100px; height: 100px; top: 74px; right: 12px; }
   .planet-minimap-label { font-size: 0.52rem; padding: 1px 7px; }
+  .bottom-bar { left: auto; right: 12px; bottom: 12px; }
+  .progress-box { max-width: calc(100vw - 110px); padding: 9px 12px; gap: 8px; }
+  .progress-box h3 { font-size: 0.76rem; }
+  .backpack { width: 36px; height: 36px; font-size: 18px; }
+  .mobile-controls {
+    position: absolute;
+    left: 12px;
+    bottom: 92px;
+    display: grid;
+    grid-template-columns: repeat(3, 44px);
+    grid-template-rows: repeat(3, 44px);
+    gap: 4px;
+    touch-action: none;
+    user-select: none;
+  }
+  .mobile-control {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(58, 44, 34, 0.2);
+    border-radius: 12px;
+    background: rgba(255, 250, 240, 0.9);
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+    font-size: 17px;
+    font-weight: 900;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mobile-control:active,
+  .mobile-control[aria-pressed='true'] {
+    background: var(--accent);
+    color: white;
+    transform: scale(0.94);
+  }
+  .mobile-control.forward { grid-column: 2; grid-row: 1; }
+  .mobile-control.left { grid-column: 1; grid-row: 2; }
+  .mobile-control.backward { grid-column: 2; grid-row: 2; }
+  .mobile-control.right { grid-column: 3; grid-row: 2; }
 }
 
 /* ===== IMÁGENES DE REFERENCIA DEL MUNDO ===== */

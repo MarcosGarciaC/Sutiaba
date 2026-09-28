@@ -47,6 +47,7 @@ export default function App() {
   // system can read the character's transform every frame without
   // triggering React re-renders.
   const playerRef = useRef({ position: new THREE.Vector3(0, 0, 12), angle: 0, moving: false })
+  const mobileControlsRef = useRef({ forward: false, backward: false, left: false, right: false })
   const nearbyRef = useRef(null)
 
   const showToast = useCallback((msg) => {
@@ -112,7 +113,7 @@ export default function App() {
             gl.toneMappingExposure = 1.28
             setTimeout(() => setReady(true), 600)
           }}
-          style={{ position: 'fixed', inset: 0 }}
+          style={{ position: 'fixed', inset: 0, touchAction: 'none' }}
         >
           {/* Warmer, softer "storybook" palette instead of a flat sky blue */}
           <color attach="background" args={['#bfe4f0']} />
@@ -140,7 +141,7 @@ export default function App() {
 
           <Suspense fallback={null}>
             <World nearbyPlace={nearbyPlace} onSelectPlace={openPlace} />
-            <Character stateRef={playerRef} paused={uiBusy} />
+            <Character stateRef={playerRef} mobileControlsRef={mobileControlsRef} paused={uiBusy} />
             <Markers visited={visited} onSelect={openPlace} nearbyId={nearbyPlace} />
             <InteractionSystem playerRef={playerRef} onNearbyChange={handleNearbyChange} />
             <ContactShadows
@@ -182,6 +183,7 @@ export default function App() {
           onMarkVisited={markVisited}
           onOpenPanel={openPanel}
           onClose={closeAll}
+          mobileControlsRef={mobileControlsRef}
         />
       )}
     </>

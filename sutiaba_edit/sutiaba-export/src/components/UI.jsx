@@ -9,7 +9,8 @@ export default function UI({
   onOpenPlace,
   onMarkVisited,
   onOpenPanel,
-  onClose
+  onClose,
+  mobileControlsRef
 }) {
   const place = currentPlace ? places[currentPlace] : null
   const isVisited = currentPlace && visited.has(currentPlace)
@@ -77,6 +78,40 @@ export default function UI({
           <div className="backpack">🎒</div>
         </div>
       </footer>
+
+      <div className="mobile-controls" aria-label="Controles de movimiento">
+        {[
+          ['forward', 'Arriba', '▲'],
+          ['left', 'Izquierda', '◀'],
+          ['backward', 'Abajo', '▼'],
+          ['right', 'Derecha', '▶'],
+        ].map(([direction, label, icon]) => {
+          const release = (event) => {
+            mobileControlsRef.current[direction] = false
+            event.currentTarget.setAttribute('aria-pressed', 'false')
+          }
+          return (
+            <button
+              key={direction}
+              className={`mobile-control ${direction}`}
+              type="button"
+              aria-label={label}
+              aria-pressed="false"
+              onPointerDown={(event) => {
+                event.preventDefault()
+                event.currentTarget.setPointerCapture(event.pointerId)
+                mobileControlsRef.current[direction] = true
+                event.currentTarget.setAttribute('aria-pressed', 'true')
+              }}
+              onPointerUp={release}
+              onPointerCancel={release}
+              onLostPointerCapture={release}
+            >
+              {icon}
+            </button>
+          )
+        })}
+      </div>
 
       {/* Overlay */}
       <div className={`overlay ${currentPlace || panel ? 'open' : ''}`} onClick={onClose} />

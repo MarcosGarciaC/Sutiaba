@@ -21,6 +21,8 @@ export default function CameraRig({ playerRef }) {
     const dom = gl.domElement
 
     const onDown = (e) => {
+      const isMobile = window.matchMedia('(max-width: 700px), (pointer: coarse)').matches
+      if (e.pointerType === 'touch' && !isMobile) return
       dragging.current = true
       last.current = { x: e.clientX, y: e.clientY }
     }
@@ -41,12 +43,14 @@ export default function CameraRig({ playerRef }) {
 
     dom.addEventListener('pointerdown', onDown)
     window.addEventListener('pointerup', onUp)
+    window.addEventListener('pointercancel', onUp)
     window.addEventListener('pointermove', onMove)
     dom.addEventListener('wheel', onWheel, { passive: true })
 
     return () => {
       dom.removeEventListener('pointerdown', onDown)
       window.removeEventListener('pointerup', onUp)
+      window.removeEventListener('pointercancel', onUp)
       window.removeEventListener('pointermove', onMove)
       dom.removeEventListener('wheel', onWheel)
     }
