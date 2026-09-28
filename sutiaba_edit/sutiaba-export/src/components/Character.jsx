@@ -79,10 +79,19 @@ export default function Character({ stateRef, mobileControlsRef, paused }) {
     if (!group.current) return
     const keys = getKeys()
     const touch = mobileControlsRef?.current || {}
-    const forward = !paused && (keys.forward || touch.forward)
-    const backward = !paused && (keys.backward || touch.backward)
-    const left = !paused && (keys.left || touch.left)
-    const right = !paused && (keys.right || touch.right)
+    const keyboardForward = (keys.forward ? 1 : 0) - (keys.backward ? 1 : 0)
+    const keyboardRight = (keys.right ? 1 : 0) - (keys.left ? 1 : 0)
+    const hasKeyboardInput = keyboardForward !== 0 || keyboardRight !== 0
+    const stickX = touch.x || 0
+    const stickY = touch.y || 0
+    const stickLength = Math.min(1, Math.hypot(stickX, stickY))
+    const deadZone = 0.12
+    const stickStrength = stickLength > deadZone
+      ? (stickLength - deadZone) / (1 - deadZone)
+      : 0
+    const stickScale = stickLength > 0 ? stickStrength / stickLength : 0
+    const axisForward = paused ? 0 : hasKeyboardInput ? keyboardForward : stickY * stickScale
+    const axisRight = paused ? 0 : hasKeyboardInput ? keyboardRight : stickX * stickScale
 
     camera.getWorldDirection(camForward.current)
     camForward.current.y = 0
@@ -90,8 +99,6 @@ export default function Character({ stateRef, mobileControlsRef, paused }) {
     camForward.current.normalize()
     camRight.current.set(-camForward.current.z, 0, camForward.current.x)
 
-    const axisForward = (forward ? 1 : 0) - (backward ? 1 : 0)
-    const axisRight = (right ? 1 : 0) - (left ? 1 : 0)
     moveDir.current.set(0, 0, 0)
     if (axisForward || axisRight) {
       moveDir.current.addScaledVector(camForward.current, axisForward).addScaledVector(camRight.current, axisRight)

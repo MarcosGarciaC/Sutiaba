@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { places, placeOrder } from '../data/places'
 
 export default function UI({
@@ -12,9 +13,36 @@ export default function UI({
   onClose,
   mobileControlsRef
 }) {
+  const joystickRef = useRef(null)
   const place = currentPlace ? places[currentPlace] : null
   const isVisited = currentPlace && visited.has(currentPlace)
   const nearby = nearbyPlace && !currentPlace && !panel ? places[nearbyPlace] : null
+
+  const updateJoystick = (event) => {
+    const joystick = joystickRef.current
+    if (!joystick) return
+    const bounds = joystick.getBoundingClientRect()
+    const maxTravel = bounds.width * 0.27
+    let offsetX = event.clientX - (bounds.left + bounds.width / 2)
+    let offsetY = event.clientY - (bounds.top + bounds.height / 2)
+    const distance = Math.hypot(offsetX, offsetY)
+    if (distance > maxTravel) {
+      const scale = maxTravel / distance
+      offsetX *= scale
+      offsetY *= scale
+    }
+    joystick.style.setProperty('--stick-x', `${offsetX}px`)
+    joystick.style.setProperty('--stick-y', `${offsetY}px`)
+    mobileControlsRef.current.x = offsetX / maxTravel
+    mobileControlsRef.current.y = -offsetY / maxTravel
+  }
+
+  const resetJoystick = () => {
+    mobileControlsRef.current.x = 0
+    mobileControlsRef.current.y = 0
+    joystickRef.current?.style.setProperty('--stick-x', '0px')
+    joystickRef.current?.style.setProperty('--stick-y', '0px')
+  }
 
   return (
     <div className="ui-layer">
@@ -79,38 +107,23 @@ export default function UI({
         </div>
       </footer>
 
-      <div className="mobile-controls" aria-label="Controles de movimiento">
-        {[
-          ['forward', 'Arriba', '▲'],
-          ['left', 'Izquierda', '◀'],
-          ['backward', 'Abajo', '▼'],
-          ['right', 'Derecha', '▶'],
-        ].map(([direction, label, icon]) => {
-          const release = (event) => {
-            mobileControlsRef.current[direction] = false
-            event.currentTarget.setAttribute('aria-pressed', 'false')
-          }
-          return (
-            <button
-              key={direction}
-              className={`mobile-control ${direction}`}
-              type="button"
-              aria-label={label}
-              aria-pressed="false"
-              onPointerDown={(event) => {
-                event.preventDefault()
-                event.currentTarget.setPointerCapture(event.pointerId)
-                mobileControlsRef.current[direction] = true
-                event.currentTarget.setAttribute('aria-pressed', 'true')
-              }}
-              onPointerUp={release}
-              onPointerCancel={release}
-              onLostPointerCapture={release}
-            >
-              {icon}
-            </button>
-          )
-        })}
+      <div
+        ref={joystickRef}
+        className="mobile-joystick"
+        role="group"
+        aria-label="Joystick para mover al personaje"
+        onPointerDown={(event) => {
+          event.preventDefault()
+          event.currentTarget.setPointerCapture(event.pointerId)
+          updateJoystick(event)
+        }}
+        onPointerMove={updateJoystick}
+        onPointerUp={resetJoystick}
+        onPointerCancel={resetJoystick}
+        onLostPointerCapture={resetJoystick}
+      >
+        <div className="joystick-ring" />
+        <div className="joystick-knob" />
       </div>
 
       {/* Overlay */}

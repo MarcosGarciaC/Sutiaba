@@ -47,7 +47,7 @@ export default function App() {
   // system can read the character's transform every frame without
   // triggering React re-renders.
   const playerRef = useRef({ position: new THREE.Vector3(0, 0, 12), angle: 0, moving: false })
-  const mobileControlsRef = useRef({ forward: false, backward: false, left: false, right: false })
+  const mobileControlsRef = useRef({ x: 0, y: 0 })
   const nearbyRef = useRef(null)
 
   const showToast = useCallback((msg) => {
@@ -153,7 +153,7 @@ export default function App() {
             />
           </Suspense>
 
-          <CameraRig playerRef={playerRef} />
+          <CameraRig playerRef={playerRef} mobileControlsRef={mobileControlsRef} />
 
           <EffectComposer disableNormalPass multisampling={0}>
             <Bloom luminanceThreshold={0.65} luminanceSmoothing={0.3} intensity={0.35} mipmapBlur />
